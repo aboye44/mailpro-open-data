@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use these datasets, please cite Mail Processing Associates as below."
+type: dataset
+title: "MailPro Open Direct Mail Datasets: USPS Transit Reality Index (V1) & U.S. Direct Mail ZIP Code Benchmarks (2026)"
+abstract: "Aggregate, non-identifying direct mail datasets published by Mail Processing Associates (Lakeland, FL) under CC BY 4.0: 42 verified USPS IMb plant-to-carrier-sort transit corridors (Sep 26 to Dec 9, 2026; code 919 is carrier-route sort, not mailbox delivery, and historical percentiles are not a USPS service standard or guarantee) and 57 U.S. Census ACS 2023 / CBP ZIP benchmark summary rows derived from 41,489 indexed U.S. ZIP codes."
+version: "1.0.0"
+date-released: "2026-12-11"
+license: CC-BY-4.0
+url: "https://www.mailpro.org/tools/usps-transit-index/"
+repository-code: "https://github.com/aboye44/mailpro-open-data"
+authors:
+  - name: "Mail Processing Associates"
+    city: "Lakeland"
+    region: "FL"
+    country: "US"
+    website: "https://www.mailpro.org/"
+keywords:
+  - usps
+  - direct-mail
+  - marketing-mail
+  - intelligent-mail-barcode
+  - postal-transit
+  - census-acs
+  - zip-codes
+  - open-data
+identifiers:
+  - type: url
+    value: "https://www.mailpro.org/tools/usps-transit-index/"
+    description: "Canonical interactive USPS Transit Reality Index exhibit"
+  - type: url
+    value: "https://www.mailpro.org/list-builder/"
+    description: "Canonical U.S. Direct Mail ZIP Code Benchmarks tool"
+  - type: url
+    value: "https://www.kaggle.com/datasets/mailproorg/usps-transit-index-and-us-direct-mail-zip-benchmarks"
+    description: "Kaggle open-data mirror"

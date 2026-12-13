@@ -1,0 +1,5 @@
+*.csv text eol=lf
+*.json text eol=lf
+*.cff text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf

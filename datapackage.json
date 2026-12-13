@@ -1,0 +1,123 @@
+{
+  "profile": "tabular-data-package",
+  "name": "mailpro-open-data",
+  "title": "MailPro Open Direct Mail Datasets (USPS Transit Reality Index V1 & U.S. ZIP Benchmarks 2026)",
+  "version": "1.0.0",
+  "created": "2026-12-11",
+  "homepage": "https://www.mailpro.org/tools/usps-transit-index/",
+  "description": "Aggregate, non-identifying direct mail datasets from Mail Processing Associates (Lakeland, FL): 42 verified USPS IMb plant-to-carrier-sort transit corridors (Sep 26 to Dec 9, 2026; code 919 is carrier-route sort, not mailbox delivery, and historical percentiles are not a USPS service standard or guarantee) and 57 U.S. Census ACS 2023 / CBP ZIP benchmark summary rows derived from 41,489 indexed U.S. ZIP codes.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Mail Processing Associates",
+      "role": "publisher",
+      "path": "https://www.mailpro.org/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MailPro USPS Transit Reality Index (V1)",
+      "path": "https://www.mailpro.org/tools/usps-transit-index/"
+    },
+    {
+      "title": "MailPro Mailing List Count & ZIP Benchmark Planner (ACS 2023 & CBP)",
+      "path": "https://www.mailpro.org/list-builder/"
+    },
+    {
+      "title": "Kaggle Mirror",
+      "path": "https://www.kaggle.com/datasets/mailproorg/usps-transit-index-and-us-direct-mail-zip-benchmarks"
+    }
+  ],
+  "keywords": [
+    "usps",
+    "direct-mail",
+    "marketing-mail",
+    "intelligent-mail-barcode",
+    "census",
+    "zip-codes",
+    "open-data"
+  ],
+  "resources": [
+    {
+      "name": "usps-transit-index-v1",
+      "title": "USPS Transit Reality Index (V1, Sep 26 to Dec 9, 2026)",
+      "path": "usps-transit-reality-index/v1/transit-index.csv",
+      "profile": "tabular-data-resource",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 5481,
+      "hash": "sha256:698ab4ee5603e27d9288872f38d7cda23758f3cac4d306471d26a317bac13d90",
+      "description": "42 verified regional (10) and state (32, across 19 states) USPS IMb plant-to-carrier-sort transit intervals from Lakeland (33805) / Tampa (33630) origin to destination second-pass carrier sort (codes 899/913/919). Ends at carrier sort; mailbox delivery follows and is not measured; not a USPS service standard or guarantee.",
+      "schema": {
+        "fields": [
+          { "name": "mail_class", "type": "string", "constraints": { "required": true, "enum": ["First-Class Mail", "Marketing Mail", "Nonprofit"] } },
+          { "name": "mail_class_display", "type": "string", "constraints": { "required": true } },
+          { "name": "geography_type", "type": "string", "constraints": { "required": true, "enum": ["region", "state"] } },
+          { "name": "geography", "type": "string", "constraints": { "required": true } },
+          { "name": "usps_official_standard_business_days", "type": "string", "constraints": { "required": true, "enum": ["1-5", "3-10"] } },
+          { "name": "observed_median_days", "type": "number", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "observed_p25_days", "type": "number", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "observed_p75_days", "type": "number", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "sample_status", "type": "string", "constraints": { "required": true, "enum": ["Standard", "Preliminary sample"] } },
+          { "name": "window_start", "type": "date", "constraints": { "required": true } },
+          { "name": "window_end", "type": "date", "constraints": { "required": true } },
+          { "name": "origin", "type": "string", "constraints": { "required": true } }
+        ]
+      }
+    },
+    {
+      "name": "usps-transit-index-v1-json",
+      "title": "USPS Transit Reality Index V1 Machine-Readable Feed (JSON)",
+      "path": "usps-transit-reality-index/v1/latest.json",
+      "profile": "data-resource",
+      "scheme": "file",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 10510,
+      "hash": "sha256:a197a3ac1ed0230ec1f7f88360c4575254e8d73422b5afc8a4a90187a2afdde2",
+      "description": "Machine-readable JSON telemetry feed (Series MPA-USPS-TRI-V1) containing metadata, origin ZIPs 33805/33630, stop codes 899/913/919, notes, and all 42 corridor cells."
+    },
+    {
+      "name": "us-zip-direct-mail-benchmarks-2026",
+      "title": "U.S. Direct Mail ZIP Code Benchmarks (ACS 2023 & CBP)",
+      "path": "us-zip-direct-mail-benchmarks/2026/us-zip-direct-mail-benchmarks-2026.csv",
+      "profile": "tabular-data-resource",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 15652,
+      "hash": "sha256:3ed13dd3775e6240aac9f0b0ddbaed65535ba140165a2e4e570a15f0c7c54a45",
+      "description": "57 summary rows (1 national baseline, 5 single-ZIP market archetypes, 50 states + DC) aggregated from 41,489 indexed U.S. ZIP codes (32,698 residential ZCTAs) using U.S. Census ACS 2023 5-Year ZCTA tables and Census ZIP Business Patterns (CBP).",
+      "schema": {
+        "fields": [
+          { "name": "scope", "type": "string", "constraints": { "required": true, "enum": ["national", "archetype", "state"] } },
+          { "name": "code", "type": "string", "constraints": { "required": true } },
+          { "name": "label", "type": "string", "constraints": { "required": true } },
+          { "name": "zips_indexed", "type": "integer", "constraints": { "required": true, "minimum": 1 } },
+          { "name": "residential_zctas", "type": "integer", "constraints": { "required": true, "minimum": 1 } },
+          { "name": "total_households", "type": "integer", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "median_hh_per_res_zip", "type": "integer", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "zips_with_2500_plus_hh", "type": "integer", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "pct_res_zips_2500_plus_hh", "type": "number", "constraints": { "required": true, "minimum": 0, "maximum": 100 } },
+          { "name": "homeowner_share_pct", "type": "number", "constraints": { "required": true, "minimum": 0, "maximum": 100 } },
+          { "name": "median_zip_income_usd", "type": "integer", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "single_family_share_pct", "type": "number", "constraints": { "required": true, "minimum": 0, "maximum": 100 } },
+          { "name": "age_65_plus_share_pct", "type": "number", "constraints": { "required": true, "minimum": 0, "maximum": 100 } },
+          { "name": "annual_movers", "type": "integer", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "commercial_businesses", "type": "integer", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "source", "type": "string", "constraints": { "required": true } }
+        ]
+      }
+    }
+  ]
+}
