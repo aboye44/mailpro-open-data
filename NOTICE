@@ -1,0 +1,28 @@
+MailPro Open Direct Mail Datasets
+Copyright (c) 2026 Mail Processing Capital LLC dba Mail Processing Associates (Lakeland, FL)
+
+License:
+All original datasets and documentation in this repository are released under
+Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Canonical Sources & Mirrors:
+- USPS Transit Reality Index (V1): https://www.mailpro.org/tools/usps-transit-index/
+- U.S. Direct Mail ZIP Benchmarks (2026): https://www.mailpro.org/list-builder/
+- GitHub Repository: https://github.com/aboye44/mailpro-open-data
+- Kaggle Mirror: https://www.kaggle.com/datasets/mailproorg/usps-transit-index-and-us-direct-mail-zip-benchmarks
+
+Third-Party Public Data Attribution:
+`us-zip-direct-mail-benchmarks/2026/us-zip-direct-mail-benchmarks-2026.csv` is derived
+deterministically from public-domain U.S. Census Bureau American Community Survey (ACS)
+2023 5-Year ZCTA tables (B11001, B25003, B19013, B19001, B25024, B25038, B25007) and
+U.S. Census Bureau ZIP Business Patterns (CBP).
+
+Measurement & Non-Guarantee Scope:
+USPS Intelligent Mail barcode (IMb) scan intervals in `usps-transit-reality-index/v1/`
+measure elapsed 24-hour days from first qualifying origin processing scan in Lakeland
+(33805) or Tampa (33630) to destination second-pass carrier sort (USPS codes 899, 913,
+or 919). Second-pass carrier sort is not final mailbox delivery; mailbox placement
+follows and is not measured. Historical scan percentiles are operational benchmarks,
+not a USPS service standard or delivery guarantee. USPS is not affiliated with and does
+not endorse this dataset.
